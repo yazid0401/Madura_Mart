@@ -26,47 +26,46 @@ namespace LKS_08
 
         private void FormLogin_Load(object sender, EventArgs e)
         {
-            
+            txtEmail.Text = "yasit@lks.com";
+            txtPassword.Text = "yasit123";
         }
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            new MasterMain().Show();
-            this.Hide();
+            
+
 
 
             //UNCOMMENT CODE DI BAWAH INI JIKA INGIN ADA LOGIC LOGIN
 
-            //if (!HelperFunction.CheckBlank(panel1))
-            //{
-            //    MessageBox.Show("Tolong isi semua field!", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            //    return;
-            //}
+            // 1. Validasi input tidak boleh kosong
+            if (!HelperFunction.CheckBlank(panel1))
+            {
+                MessageBox.Show("All fields must be filled!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
-            //var dataCheck = db.Employees.FirstOrDefault(x => x.Email == txtEmail.Text);
+            // 2. Enkripsi password input ke SHA-256
+            string encryptedPassword = HelperFunction.EncryptSHA256(txtPassword.Text);
 
-            //if (dataCheck != null)
-            //{
-            //    bool isPasswordMatch = HelperFunction.VerifySHA256(txtPassword.Text, dataCheck.Password);
-            //    if (isPasswordMatch)
-            //    {
-            //        if (dataCheck.PositionID == 1)
-            //        {
-            //            MessageBox.Show("Login Berhasil!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            // 3. Cari data yang Email DAN Password-nya cocok sekaligus (Sesuai validasi poin 1.b)
+            var employee = db.Employees.FirstOrDefault(x => x.Email == txtEmail.Text && x.Password == encryptedPassword);
 
-            //            new MasterMain().Show();
-            //            this.Hide();
-            //        }
-            //        else
-            //        {
-            //            MessageBox.Show("Anda tidak memiliki akses ke halaman ini.", "Akses Ditolak", MessageBoxButtons.OK, MessageBoxIcon.Stop);
-            //        }
-            //    }
-            //}
-            //else
-            //{
-            //    MessageBox.Show("Email tidak terdaftar!", "Gagal", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            //}
+
+            if (employee != null)
+            {
+                MessageBox.Show("Login Success!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                Session.LoggedInEmployee = employee;
+
+                MasterMain main = new MasterMain();
+                main.Show();
+                this.Hide();
+            }
+            else
+            {
+                MessageBox.Show("Please Try Again, Your Data is not Valid!", "Information", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

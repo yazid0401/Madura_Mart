@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,9 +12,50 @@ namespace LKS_08
 {
     public partial class MasterMain : Form
     {
+
+
         public MasterMain()
         {
             InitializeComponent();
+
+        }
+        private void MasterMain_Load(object sender, EventArgs e)
+        {
+            lblWelcome.Text = $"Welcome, {Session.LoggedInEmployee.Name} ({Session.LoggedInEmployee.Positionn.Name})";
+            SetPermission();
+        }
+
+        private void SetPermission()
+        {
+            menuEmployee.Visible = false;
+            menuProduct.Visible = false;
+            menuReport.Visible = false;
+            menuMember.Visible = false;
+            menuTransaction.Visible = false;
+
+            if (Session.LoggedInEmployee != null)
+            {
+                if (Session.LoggedInEmployee.PositionID == 1)
+                {
+                    menuMember.Visible = true;
+                    menuEmployee.Visible = true;
+                    menuModel.Visible = true;
+                    menuProduct.Visible = true;
+                    menuTransaction.Visible = true;
+                    menuReport.Visible = true;
+
+                }
+                else if (Session.LoggedInEmployee.PositionID == 2)
+                {
+                    menuMember.Visible = true;
+                    menuTransaction.Visible = true;
+                    menuModel.Visible = true;
+                    menuEmployee.Visible = false;
+                    menuProduct.Visible = false;
+                    menuReport.Visible = false;
+
+                }
+            }
         }
 
         private void mToolStripMenuItem_Click(object sender, EventArgs e)
@@ -52,9 +93,5 @@ namespace LKS_08
             this.Hide();
         }
 
-        private void MasterMain_Load(object sender, EventArgs e)
-        {
-
-        }
     }
 }

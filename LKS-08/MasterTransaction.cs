@@ -51,6 +51,7 @@ namespace LKS_08
         {
             if (dtCart.Columns.Count == 0)
             {
+                dtCart.Columns.Clear();
                 dtCart.Columns.Add("ProductID");
                 dtCart.Columns.Add("Name");
                 dtCart.Columns.Add("Qty", typeof(int));
@@ -124,7 +125,7 @@ namespace LKS_08
 
             if (row != null)
             {
-                txtProduct.Text = row["ProductID"].ToString();
+                txtProduct.Text = row["Name"].ToString();
                 txtQty.Text = row["Qty"].ToString();
                 txtPrice.Text = row["Price"].ToString();
 
@@ -243,7 +244,7 @@ namespace LKS_08
         private void btnBack_Click(object sender, EventArgs e)
         {
             new MasterMain().Show();
-            this.Hide();
+            this.Hide();    
         }
 
         private void btnBuy_Click(object sender, EventArgs e)
@@ -251,9 +252,7 @@ namespace LKS_08
             int total = int.Parse(lblTotal.Text.Replace(".", ""));
             string id = dgvTransactionDetail.CurrentRow.Cells["ProductID"].Value.ToString();
 
-            MasterPayment payment = new MasterPayment(total, dtCart, id);
-            payment.Show();
-            this.Hide();
+            new MasterPayment(total, dtCart).Show();
         }
     }
 }

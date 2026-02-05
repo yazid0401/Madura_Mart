@@ -16,15 +16,13 @@ namespace LKS_08
         LKS_08Entities db = new LKS_08Entities();
         decimal totalToPay;
         DataTable dtCart;
-        string passedMember;
         Member SelectedMember = null;
 
-        public MasterPayment(decimal total, DataTable cart, string MemberID)
+        public MasterPayment(decimal total, DataTable cart)
         {
             InitializeComponent();
             this.totalToPay = total;
             this.dtCart = cart;
-            this.passedMember = MemberID;
         }
 
 
@@ -35,9 +33,9 @@ namespace LKS_08
 
         private void awal()
         {
-            txtID.Text = passedMember;
             lblTotal.Text = totalToPay.ToString("N0");
             btnPay.Enabled = false;
+            txtID.Clear();
 
             rbCash.Checked = true;
             txtCard.Enabled = false;
@@ -52,18 +50,25 @@ namespace LKS_08
 
         private void btnCheck_Click(object sender, EventArgs e)
         {
-            string id = txtID.Text.Trim();
-            SelectedMember = db.Members.FirstOrDefault(x => x.ID == id);
+            string inputName = txtID.Text.Trim();
+
+            if (string.IsNullOrEmpty(inputName))
+            {
+                MessageBox.Show("Please enter Member Name first!", "Warning");
+                return;
+            }
+
+            SelectedMember = db.Members.FirstOrDefault(x => x.Name == inputName);
 
             if (SelectedMember == null)
             {
-                MessageBox.Show("Member ID not found!", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Member Name not found!", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 btnPay.Enabled = false;
             }
             else
             {
-                MessageBox.Show("Member found!" + SelectedMember.Name, "Information");
-                btnPay.Enabled = true;
+                MessageBox.Show("Member Found: " + SelectedMember.ID, "Information");
+                btnPay.Enabled = true; 
             }
         }
 
@@ -80,20 +85,17 @@ namespace LKS_08
             if (lastHeader != null)
             {
                 string lastSeqStr = lastHeader.ID.Substring(6);
-                nextSeq = int.Parse(lastSeqStr);
-            }                
+                nextSeq = int.Parse(lastSeqStr) + 1;
+            }
 
-            return prefix + nextSeq;
+            return prefix + nextSeq.ToString().PadLeft(5, '0');
         }
         private void btnPay_Click(object sender, EventArgs e)
         {
+            btnPay.Enabled = false;
             if (rbCard.Checked)
             {
-                if (string.IsNullOrEmpty(txtCard.Text))
-                {
-                    MessageBox.Show("Card Number field must be filled.", "Warning");
-                    return;
-                }
+
                 if (txtCard.Text.Length != 16)
                 {
                     MessageBox.Show("Card Number length must be 16-digit long.", "Warning");
@@ -108,6 +110,7 @@ namespace LKS_08
                 {
                     ID = newID,
                     MemberID = SelectedMember.ID,
+                    EmployeeID = Session.LoggedInEmployee.ID,
                     Date = DateTime.Now,
                     PaymentType = rbCash.Checked ? "Cash" : "Card",
                     CardNumber = rbCard.Checked ? txtCard.Text : null
@@ -120,8 +123,8 @@ namespace LKS_08
                     {
                         HeaderID = newID,
                         ProductID = row["ProductID"].ToString(),
-                        Qty = (int)row["Qty"],
-                        Price = (int)row["Price"]
+                        Qty = Convert.ToInt32(row["Qty"]),
+                        Price = Convert.ToInt32(row["Price"])
                     };
                     db.TransactionDetails.Add(detail);
                 }
@@ -133,7 +136,15 @@ namespace LKS_08
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error" + ex.Message, "Database error");
+                // Mengambil pesan error terdalam (Inner Exception)
+                var innerException = ex.InnerException;
+                while (innerException?.InnerException != null)
+                {
+                    innerException = innerException.InnerException;
+                }
+
+                string msg = innerException != null ? innerException.Message : ex.Message;
+                MessageBox.Show("Database Error: " + msg, "Error Detail");
             }
         }
 

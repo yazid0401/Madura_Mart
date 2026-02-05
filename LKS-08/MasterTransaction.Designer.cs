@@ -257,13 +257,12 @@ namespace LKS_08
             this.lblTotal.Location = new System.Drawing.Point(777, 809);
             this.lblTotal.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTotal.Name = "lblTotal";
-            this.lblTotal.Size = new System.Drawing.Size(44, 16);
+            this.lblTotal.Size = new System.Drawing.Size(0, 16);
             this.lblTotal.TabIndex = 9;
-            this.lblTotal.Text = "label6";
             // 
             // btnBack
             // 
-            this.btnBack.Location = new System.Drawing.Point(31, 374);
+            this.btnBack.Location = new System.Drawing.Point(31, 785);
             this.btnBack.Margin = new System.Windows.Forms.Padding(4);
             this.btnBack.Name = "btnBack";
             this.btnBack.Size = new System.Drawing.Size(155, 62);
@@ -277,7 +276,7 @@ namespace LKS_08
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.ClientSize = new System.Drawing.Size(1112, 870);
+            this.ClientSize = new System.Drawing.Size(1112, 934);
             this.Controls.Add(this.btnBack);
             this.Controls.Add(this.lblTotal);
             this.Controls.Add(this.btnBuy);

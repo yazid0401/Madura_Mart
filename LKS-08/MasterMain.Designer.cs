@@ -1,4 +1,4 @@
-﻿namespace LKS_08
+namespace LKS_08
 {
     partial class MasterMain
     {
@@ -28,32 +28,33 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.menuStrip1 = new System.Windows.Forms.MenuStrip();
+            this.menuModel = new System.Windows.Forms.MenuStrip();
             this.fileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.btnLogout = new System.Windows.Forms.ToolStripMenuItem();
             this.btnExit = new System.Windows.Forms.ToolStripMenuItem();
             this.manageToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.mToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.employeeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.productToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.transactionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.purchaseToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.reportToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.menuStrip1.SuspendLayout();
+            this.menuMember = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuEmployee = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuProduct = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuTransaction = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuPurchase = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuReport = new System.Windows.Forms.ToolStripMenuItem();
+            this.lblWelcome = new System.Windows.Forms.Label();
+            this.menuModel.SuspendLayout();
             this.SuspendLayout();
             // 
-            // menuStrip1
+            // menuModel
             // 
-            this.menuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.menuModel.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.menuModel.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.fileToolStripMenuItem,
             this.manageToolStripMenuItem,
-            this.transactionToolStripMenuItem});
-            this.menuStrip1.Location = new System.Drawing.Point(0, 0);
-            this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(1067, 28);
-            this.menuStrip1.TabIndex = 0;
-            this.menuStrip1.Text = "menuStrip1";
+            this.menuTransaction});
+            this.menuModel.Location = new System.Drawing.Point(0, 0);
+            this.menuModel.Name = "menuModel";
+            this.menuModel.Size = new System.Drawing.Size(1150, 28);
+            this.menuModel.TabIndex = 0;
+            this.menuModel.Text = "menuStrip1";
             // 
             // fileToolStripMenuItem
             // 
@@ -67,84 +68,94 @@
             // btnLogout
             // 
             this.btnLogout.Name = "btnLogout";
-            this.btnLogout.Size = new System.Drawing.Size(141, 26);
+            this.btnLogout.Size = new System.Drawing.Size(224, 26);
             this.btnLogout.Text = "LogOut";
             this.btnLogout.Click += new System.EventHandler(this.toolStripMenuItem1_Click);
             // 
             // btnExit
             // 
             this.btnExit.Name = "btnExit";
-            this.btnExit.Size = new System.Drawing.Size(141, 26);
+            this.btnExit.Size = new System.Drawing.Size(224, 26);
             this.btnExit.Text = "Exit";
             this.btnExit.Click += new System.EventHandler(this.btnExit_Click);
             // 
             // manageToolStripMenuItem
             // 
             this.manageToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.mToolStripMenuItem,
-            this.employeeToolStripMenuItem,
-            this.productToolStripMenuItem});
+            this.menuMember,
+            this.menuEmployee,
+            this.menuProduct});
             this.manageToolStripMenuItem.Name = "manageToolStripMenuItem";
             this.manageToolStripMenuItem.Size = new System.Drawing.Size(77, 24);
             this.manageToolStripMenuItem.Text = "Manage";
             // 
-            // mToolStripMenuItem
+            // menuMember
             // 
-            this.mToolStripMenuItem.Name = "mToolStripMenuItem";
-            this.mToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
-            this.mToolStripMenuItem.Text = "Member";
-            this.mToolStripMenuItem.Click += new System.EventHandler(this.mToolStripMenuItem_Click);
+            this.menuMember.Name = "menuMember";
+            this.menuMember.Size = new System.Drawing.Size(224, 26);
+            this.menuMember.Text = "Member";
+            this.menuMember.Click += new System.EventHandler(this.mToolStripMenuItem_Click);
             // 
-            // employeeToolStripMenuItem
+            // menuEmployee
             // 
-            this.employeeToolStripMenuItem.Name = "employeeToolStripMenuItem";
-            this.employeeToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
-            this.employeeToolStripMenuItem.Text = "Employee";
-            this.employeeToolStripMenuItem.Click += new System.EventHandler(this.employeeToolStripMenuItem_Click);
+            this.menuEmployee.Name = "menuEmployee";
+            this.menuEmployee.Size = new System.Drawing.Size(224, 26);
+            this.menuEmployee.Text = "Employee";
+            this.menuEmployee.Click += new System.EventHandler(this.employeeToolStripMenuItem_Click);
             // 
-            // productToolStripMenuItem
+            // menuProduct
             // 
-            this.productToolStripMenuItem.Name = "productToolStripMenuItem";
-            this.productToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
-            this.productToolStripMenuItem.Text = "Product";
-            this.productToolStripMenuItem.Click += new System.EventHandler(this.productToolStripMenuItem_Click);
+            this.menuProduct.Name = "menuProduct";
+            this.menuProduct.Size = new System.Drawing.Size(224, 26);
+            this.menuProduct.Text = "Product";
+            this.menuProduct.Click += new System.EventHandler(this.productToolStripMenuItem_Click);
             // 
-            // transactionToolStripMenuItem
+            // menuTransaction
             // 
-            this.transactionToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.purchaseToolStripMenuItem,
-            this.reportToolStripMenuItem});
-            this.transactionToolStripMenuItem.Name = "transactionToolStripMenuItem";
-            this.transactionToolStripMenuItem.Size = new System.Drawing.Size(98, 24);
-            this.transactionToolStripMenuItem.Text = "Transaction";
+            this.menuTransaction.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.menuPurchase,
+            this.menuReport});
+            this.menuTransaction.Name = "menuTransaction";
+            this.menuTransaction.Size = new System.Drawing.Size(98, 24);
+            this.menuTransaction.Text = "Transaction";
             // 
-            // purchaseToolStripMenuItem
+            // menuPurchase
             // 
-            this.purchaseToolStripMenuItem.Name = "purchaseToolStripMenuItem";
-            this.purchaseToolStripMenuItem.Size = new System.Drawing.Size(150, 26);
-            this.purchaseToolStripMenuItem.Text = "Purchase";
-            this.purchaseToolStripMenuItem.Click += new System.EventHandler(this.purchaseToolStripMenuItem_Click);
+            this.menuPurchase.Name = "menuPurchase";
+            this.menuPurchase.Size = new System.Drawing.Size(224, 26);
+            this.menuPurchase.Text = "Purchase";
+            this.menuPurchase.Click += new System.EventHandler(this.purchaseToolStripMenuItem_Click);
             // 
-            // reportToolStripMenuItem
+            // menuReport
             // 
-            this.reportToolStripMenuItem.Name = "reportToolStripMenuItem";
-            this.reportToolStripMenuItem.Size = new System.Drawing.Size(150, 26);
-            this.reportToolStripMenuItem.Text = "Report";
+            this.menuReport.Name = "menuReport";
+            this.menuReport.Size = new System.Drawing.Size(224, 26);
+            this.menuReport.Text = "Report";
+            // 
+            // lblWelcome
+            // 
+            this.lblWelcome.AutoSize = true;
+            this.lblWelcome.Location = new System.Drawing.Point(870, 9);
+            this.lblWelcome.Name = "lblWelcome";
+            this.lblWelcome.Size = new System.Drawing.Size(171, 16);
+            this.lblWelcome.TabIndex = 1;
+            this.lblWelcome.Text = "Welcome, (name) (position)";
             // 
             // MasterMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1067, 554);
-            this.Controls.Add(this.menuStrip1);
-            this.MainMenuStrip = this.menuStrip1;
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.ClientSize = new System.Drawing.Size(1150, 757);
+            this.Controls.Add(this.lblWelcome);
+            this.Controls.Add(this.menuModel);
+            this.MainMenuStrip = this.menuModel;
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "MasterMain";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "MasterMain";
             this.Load += new System.EventHandler(this.MasterMain_Load);
-            this.menuStrip1.ResumeLayout(false);
-            this.menuStrip1.PerformLayout();
+            this.menuModel.ResumeLayout(false);
+            this.menuModel.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -152,16 +163,17 @@
 
         #endregion
 
-        private System.Windows.Forms.MenuStrip menuStrip1;
+        private System.Windows.Forms.MenuStrip menuModel;
         private System.Windows.Forms.ToolStripMenuItem fileToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem btnLogout;
         private System.Windows.Forms.ToolStripMenuItem btnExit;
         private System.Windows.Forms.ToolStripMenuItem manageToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem mToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem employeeToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem productToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem transactionToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem purchaseToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem reportToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem menuMember;
+        private System.Windows.Forms.ToolStripMenuItem menuEmployee;
+        private System.Windows.Forms.ToolStripMenuItem menuProduct;
+        private System.Windows.Forms.ToolStripMenuItem menuTransaction;
+        private System.Windows.Forms.ToolStripMenuItem menuPurchase;
+        private System.Windows.Forms.ToolStripMenuItem menuReport;
+        private System.Windows.Forms.Label lblWelcome;
     }
 }

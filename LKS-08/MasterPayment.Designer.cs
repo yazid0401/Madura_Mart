@@ -59,9 +59,9 @@ namespace LKS_08
             this.label2.AutoSize = true;
             this.label2.Location = new System.Drawing.Point(47, 102);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(73, 16);
+            this.label2.Size = new System.Drawing.Size(97, 16);
             this.label2.TabIndex = 1;
-            this.label2.Text = "Member ID";
+            this.label2.Text = "Member Name";
             // 
             // label3
             // 
@@ -191,6 +191,7 @@ namespace LKS_08
             this.Controls.Add(this.label1);
             this.Controls.Add(this.panel1);
             this.Name = "MasterPayment";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "MasterPayment";
             this.Load += new System.EventHandler(this.MasterPayment_Load);
             this.ResumeLayout(false);

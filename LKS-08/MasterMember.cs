@@ -198,8 +198,8 @@ namespace LKS_08
 
         private void btnBack_Click(object sender, EventArgs e)
         {
-            new MasterMain().Show();
-            this.Hide();
+            new MasterMain().Show(); 
+            this.Close();
         }
 
         private void method()
