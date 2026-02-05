@@ -201,5 +201,10 @@ namespace LKS_08
             new MasterMain().Show();
             this.Hide();
         }
+
+        private void method()
+        {
+
+        }
     }
 }

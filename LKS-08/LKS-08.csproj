@@ -101,6 +101,12 @@
     <Compile Include="MasterProduct.Designer.cs">
       <DependentUpon>MasterProduct.cs</DependentUpon>
     </Compile>
+    <Compile Include="MasterReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MasterReport.Designer.cs">
+      <DependentUpon>MasterReport.cs</DependentUpon>
+    </Compile>
     <Compile Include="MasterTransaction.cs">
       <SubType>Form</SubType>
     </Compile>
