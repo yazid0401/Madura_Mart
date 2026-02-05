@@ -1,0 +1,249 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace LKS_08
+{
+    public partial class MasterEmployee : Form
+    {
+        LKS_08Entities db = new LKS_08Entities();
+        Employee employee = new Employee();
+        private int? selectedID;
+        bool isInsert;
+        public MasterEmployee()
+        {
+            InitializeComponent();
+        }
+
+        private void MasterEmployee_Load(object sender, EventArgs e)
+        {
+            FetchData();
+            comboBox();
+            awal();
+        }
+
+        private void FetchData(string search = "")
+        {
+            var listData = db.Employees
+                .Where(x =>
+                    x.Name.Contains(search) ||
+                    x.Email.Contains(search) ||
+                    x.PhoneNumber.Contains(search)
+                ).ToList();
+
+            dgvEmployee.Rows.Clear();
+            foreach (var employee in listData)
+            {
+                dgvEmployee.Rows.Add(employee.ID, employee.Name, employee.Email, employee.PhoneNumber, employee.PositionID, employee.BirthDate);
+            }
+
+        }
+        private void awal()
+        {
+            panel1.Enabled = false;
+            panel2.Enabled = false;
+            panel3.Enabled = true;
+            panel4.Enabled = false;
+            HelperFunction.ClearData(panel1);
+        }
+        private void comboBox ()
+        {
+            var item = db.Positionns.Select(x => new {x.ID, x.Name}).ToList();
+            cboPosition.DataSource = item;
+            cboPosition.ValueMember = "ID";
+            cboPosition.DisplayMember = "Name";
+        }
+
+        private void dgvEmployee_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+            {
+                MessageBox.Show("Silakan pilih baris data.", "Informasi");
+                return;
+            }
+
+            try
+            {
+                var cellValue = dgvEmployee.Rows[e.RowIndex].Cells[0].Value;
+                if (cellValue != null)
+                {
+                    int id = Convert.ToInt32(cellValue);
+                    employee = db.Employees.FirstOrDefault(x => x.ID == id);
+
+                    if (employee != null)
+                    {
+                        txtID.Text = employee.ID.ToString();
+                        txtNama.Text = employee.Name;
+                        txtEmail.Text = employee.Email;
+                        txtPassword.Text = "";
+                        txtPasword2.Text = "";
+                        txtPhoneNumber.Text = employee.PhoneNumber;
+
+                        if (employee.BirthDate != null)
+                            dtpBirthDate.Value = (DateTime)employee.BirthDate;
+
+                        cboPosition.SelectedValue = employee.PositionID;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Terjadi kesalahan: " + ex.Message);
+            }
+        }
+
+        private void btnInsert_Click(object sender, EventArgs e)
+        {
+            isInsert = true;
+            employee = new Employee();
+            HelperFunction.ClearData(panel1);
+            HelperFunction.ClearData(panel4);
+            panel1.Enabled = true;
+            panel4.Enabled = true;
+            panel3.Enabled = false;
+            panel2.Enabled = true;
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            if (!HelperFunction.CheckBlank(panel1))
+            {
+                MessageBox.Show("All Field Cannot Be empty!", "Warning!", MessageBoxButtons.OKCancel, MessageBoxIcon.Error);
+                return;
+            }
+            if (!txtEmail.Text.Contains("@") && !txtEmail.Text.Contains("."))
+            {
+                MessageBox.Show("Email must be valid format.\r\n", "Warning!", MessageBoxButtons.OKCancel, MessageBoxIcon.Error);
+                return;
+            }
+            if (!txtPhoneNumber.Text.StartsWith("+"))
+            {
+                MessageBox.Show("Phone number must be start with \"+\" and another with digit", "Warning!", MessageBoxButtons.OKCancel, MessageBoxIcon.Error);
+                return;
+            }
+            if (txtPasword2.Text != txtPassword.Text)
+            {
+                MessageBox.Show("Please confirm the right password", "Warning!", MessageBoxButtons.OKCancel, MessageBoxIcon.Error);
+                return;
+            }
+            try
+            {
+                if (isInsert)
+                {
+                    employee = new Employee();  
+                    
+                    string encrypted = HelperFunction.EncryptSHA256(txtPassword.Text);
+                    employee.Password = encrypted;
+
+                    db.Employees.Add(employee);
+                }
+                else
+                {
+                    if (!string.IsNullOrWhiteSpace(txtPassword.Text))
+                    {
+                        if (txtPassword.Text != txtPasword2.Text)
+                        {
+                            MessageBox.Show("Konfirmasi password tidak cocok!");
+                            return;
+                        }
+                        employee.Password = HelperFunction.EncryptSHA256(txtPassword.Text);
+                    }
+                    else
+                    {
+                        employee.Password = HelperFunction.EncryptSHA256(txtPassword.Text);
+                    }
+
+                    db.Entry(employee).State = System.Data.Entity.EntityState.Modified;
+                }
+                employee.ID = int.Parse(txtID.Text);
+                employee.PositionID = Convert.ToInt32(cboPosition.SelectedValue);
+                employee.Email = txtEmail.Text;
+                employee.PhoneNumber = txtPhoneNumber.Text;
+                employee.Name = txtNama.Text;
+                employee.BirthDate = dtpBirthDate.Value;
+                
+                db.SaveChanges();
+                MessageBox.Show("insert Succes");
+                awal();
+                FetchData();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message);
+            }
+
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            HelperFunction.ClearData(panel1);
+            awal();
+        }
+
+        private void btnUpdate_Click(object sender, EventArgs e)
+        {
+            if (txtID.Text == string.Empty)
+            {
+                MessageBox.Show("Silakan pilih data dari tabel terlebih dahulu untuk diubah.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            isInsert = false;
+            panel1.Enabled = true;
+            panel4.Enabled = true;
+            panel3.Enabled = false;
+            panel2.Enabled = true;
+
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            if (txtID.Text == string.Empty)
+            {
+                MessageBox.Show("Silakan pilih data dari tabel terlebih dahulu untuk diubah.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            DialogResult confirm = MessageBox.Show($"Apakah Anda yakin ingin menghapus karyawan '{employee.Name}'?",
+                                         "Konfirmasi Hapus",
+                                         MessageBoxButtons.YesNo,
+                                         MessageBoxIcon.Question);
+
+            if (confirm == DialogResult.Yes)
+            {
+                try
+                {
+                    db.Employees.Remove(employee);
+                    db.SaveChanges();
+
+                    MessageBox.Show("Data berhasil dihapus!", "Informasi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    FetchData();
+                    awal();
+                }
+                catch (Exception ex)
+                {
+                    
+                    MessageBox.Show("Gagal menghapus data. Kemungkinan data ini sudah digunakan dalam transaksi lain.\n\nDetail: ",
+                                    "Error Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+            FetchData(txtSearch.Text);
+        }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            new MasterMain().Show();
+            this.Hide();
+        }
+    }
+}
