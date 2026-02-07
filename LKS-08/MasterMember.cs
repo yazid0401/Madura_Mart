@@ -14,7 +14,6 @@ namespace LKS_08
     {
         LKS_08Entities db = new LKS_08Entities();
         Member member = new Member();
-        private int? selectedID;
         bool isInsert;
         public MasterMember()
         {
@@ -54,7 +53,7 @@ namespace LKS_08
         {
             if (e.RowIndex < 0)
             {
-                MessageBox.Show("Silakan pilih baris data.", "Informasi");
+                MessageBox.Show("Please select a data row.", "Information");
                 return;
             }
 
@@ -77,7 +76,7 @@ namespace LKS_08
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Terjadi kesalahan " + ex.Message);
+                MessageBox.Show("Error: " + ex.Message);
             }
         }
 
@@ -89,6 +88,25 @@ namespace LKS_08
             panel1.Enabled= true;
             panel3.Enabled = false;
             panel2.Enabled= true;
+            txtID.Text = generateID();
+        }
+        private string generateID()
+        {
+            string prefix = "M" + DateTime.Now.Year.ToString();
+
+            var lastHeader = db.Members
+                .Where(x => x.ID.StartsWith(prefix))
+                .OrderByDescending(x => x.ID)
+                .FirstOrDefault();
+
+            int nextSeq = 1;
+            if (lastHeader != null)
+            {
+                string lastSeqStr = lastHeader.ID.Substring(5);
+                nextSeq = int.Parse(lastSeqStr) + 1;
+            }
+
+            return prefix + nextSeq.ToString().PadLeft(5, '0');
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -127,7 +145,7 @@ namespace LKS_08
                 member.PhoneNumber = txtPhoneNumber.Text;
 
                 db.SaveChanges();
-                MessageBox.Show("Save Success!");
+                MessageBox.Show(isInsert ? "insert Succes" : "Update Succes!", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 HelperFunction.ClearData(panel1);
                 awal();
                 FetchData();
@@ -148,7 +166,7 @@ namespace LKS_08
         {
             if (txtID.Text == string.Empty)
             {
-                MessageBox.Show("Silakan pilih data dari tabel terlebih dahulu untuk diubah.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please select data from the table first to change.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             isInsert = false;
@@ -161,11 +179,11 @@ namespace LKS_08
         {
             if (txtID.Text == string.Empty)
             {
-                MessageBox.Show("Silakan pilih data dari tabel terlebih dahulu untuk diubah.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please select data from the table first to change.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            DialogResult confirm = MessageBox.Show($"Apakah Anda yakin ingin menghapus memeber '{member.Name}'?",
-                                         "Konfirmasi Hapus",
+            DialogResult confirm = MessageBox.Show($"Are you sure you want to delete the member '{member.Name}'?",
+                                         "Confirmation Delete",
                                          MessageBoxButtons.YesNo,
                                          MessageBoxIcon.Question);
 
@@ -176,7 +194,7 @@ namespace LKS_08
                     db.Members.Remove(member);
                     db.SaveChanges();
 
-                    MessageBox.Show("Data berhasil dihapus!", "Informasi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Data deleted successfully!", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     FetchData();
                     awal();
@@ -185,7 +203,7 @@ namespace LKS_08
                 catch (Exception)
                 {
 
-                    MessageBox.Show("Gagal menghapus data. Kemungkinan data ini sudah digunakan dalam transaksi lain.\n\nDetail: ",
+                    MessageBox.Show("Failed to delete data. This data may already be used in another transaction.\n\nDetail: ",
                                     "Error Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }

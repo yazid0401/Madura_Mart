@@ -95,7 +95,7 @@ namespace LKS_08
             // txtSearch
             // 
             this.txtSearch.Location = new System.Drawing.Point(836, 53);
-            this.txtSearch.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtSearch.Margin = new System.Windows.Forms.Padding(4);
             this.txtSearch.Name = "txtSearch";
             this.txtSearch.Size = new System.Drawing.Size(193, 22);
             this.txtSearch.TabIndex = 2;
@@ -103,8 +103,9 @@ namespace LKS_08
             // 
             // txtID
             // 
+            this.txtID.Enabled = false;
             this.txtID.Location = new System.Drawing.Point(203, 12);
-            this.txtID.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtID.Margin = new System.Windows.Forms.Padding(4);
             this.txtID.Name = "txtID";
             this.txtID.Size = new System.Drawing.Size(256, 22);
             this.txtID.TabIndex = 3;
@@ -123,7 +124,7 @@ namespace LKS_08
             // 
             this.btnInsert.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.btnInsert.Location = new System.Drawing.Point(16, 21);
-            this.btnInsert.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnInsert.Margin = new System.Windows.Forms.Padding(4);
             this.btnInsert.Name = "btnInsert";
             this.btnInsert.Size = new System.Drawing.Size(119, 48);
             this.btnInsert.TabIndex = 5;
@@ -144,7 +145,7 @@ namespace LKS_08
             this.panel1.Controls.Add(this.txtID);
             this.panel1.Controls.Add(this.label3);
             this.panel1.Location = new System.Drawing.Point(31, 366);
-            this.panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(512, 190);
             this.panel1.TabIndex = 6;
@@ -152,7 +153,7 @@ namespace LKS_08
             // dtpBirthDate
             // 
             this.dtpBirthDate.Location = new System.Drawing.Point(203, 145);
-            this.dtpBirthDate.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dtpBirthDate.Margin = new System.Windows.Forms.Padding(4);
             this.dtpBirthDate.Name = "dtpBirthDate";
             this.dtpBirthDate.Size = new System.Drawing.Size(256, 22);
             this.dtpBirthDate.TabIndex = 5;
@@ -170,7 +171,7 @@ namespace LKS_08
             // txtPhoneNumber
             // 
             this.txtPhoneNumber.Location = new System.Drawing.Point(203, 108);
-            this.txtPhoneNumber.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtPhoneNumber.Margin = new System.Windows.Forms.Padding(4);
             this.txtPhoneNumber.Name = "txtPhoneNumber";
             this.txtPhoneNumber.Size = new System.Drawing.Size(256, 22);
             this.txtPhoneNumber.TabIndex = 3;
@@ -188,7 +189,7 @@ namespace LKS_08
             // txtEmail
             // 
             this.txtEmail.Location = new System.Drawing.Point(203, 76);
-            this.txtEmail.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtEmail.Margin = new System.Windows.Forms.Padding(4);
             this.txtEmail.Name = "txtEmail";
             this.txtEmail.Size = new System.Drawing.Size(256, 22);
             this.txtEmail.TabIndex = 3;
@@ -206,7 +207,7 @@ namespace LKS_08
             // txtNama
             // 
             this.txtNama.Location = new System.Drawing.Point(203, 44);
-            this.txtNama.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtNama.Margin = new System.Windows.Forms.Padding(4);
             this.txtNama.Name = "txtNama";
             this.txtNama.Size = new System.Drawing.Size(256, 22);
             this.txtNama.TabIndex = 3;
@@ -234,7 +235,7 @@ namespace LKS_08
             this.Positionn,
             this.BirthDatee});
             this.dgvEmployee.Location = new System.Drawing.Point(31, 92);
-            this.dgvEmployee.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dgvEmployee.Margin = new System.Windows.Forms.Padding(4);
             this.dgvEmployee.Name = "dgvEmployee";
             this.dgvEmployee.ReadOnly = true;
             this.dgvEmployee.RowHeadersWidth = 51;
@@ -288,7 +289,7 @@ namespace LKS_08
             // 
             this.btnUpdate.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.btnUpdate.Location = new System.Drawing.Point(143, 21);
-            this.btnUpdate.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnUpdate.Margin = new System.Windows.Forms.Padding(4);
             this.btnUpdate.Name = "btnUpdate";
             this.btnUpdate.Size = new System.Drawing.Size(119, 48);
             this.btnUpdate.TabIndex = 5;
@@ -300,7 +301,7 @@ namespace LKS_08
             // 
             this.btnDelete.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.btnDelete.Location = new System.Drawing.Point(269, 21);
-            this.btnDelete.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnDelete.Margin = new System.Windows.Forms.Padding(4);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Size = new System.Drawing.Size(119, 48);
             this.btnDelete.TabIndex = 5;
@@ -312,7 +313,7 @@ namespace LKS_08
             // 
             this.btnSave.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.btnSave.Location = new System.Drawing.Point(21, 15);
-            this.btnSave.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnSave.Margin = new System.Windows.Forms.Padding(4);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(119, 48);
             this.btnSave.TabIndex = 5;
@@ -324,7 +325,7 @@ namespace LKS_08
             // 
             this.btnCancel.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.btnCancel.Location = new System.Drawing.Point(148, 15);
-            this.btnCancel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnCancel.Margin = new System.Windows.Forms.Padding(4);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(119, 48);
             this.btnCancel.TabIndex = 5;
@@ -337,7 +338,7 @@ namespace LKS_08
             this.panel2.Controls.Add(this.btnCancel);
             this.panel2.Controls.Add(this.btnSave);
             this.panel2.Location = new System.Drawing.Point(671, 582);
-            this.panel2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel2.Margin = new System.Windows.Forms.Padding(4);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(271, 82);
             this.panel2.TabIndex = 8;
@@ -348,7 +349,7 @@ namespace LKS_08
             this.panel3.Controls.Add(this.btnInsert);
             this.panel3.Controls.Add(this.btnDelete);
             this.panel3.Location = new System.Drawing.Point(609, 486);
-            this.panel3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel3.Margin = new System.Windows.Forms.Padding(4);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(405, 89);
             this.panel3.TabIndex = 9;
@@ -362,7 +363,7 @@ namespace LKS_08
             this.panel4.Controls.Add(this.label9);
             this.panel4.Controls.Add(this.label10);
             this.panel4.Location = new System.Drawing.Point(564, 369);
-            this.panel4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel4.Margin = new System.Windows.Forms.Padding(4);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(467, 110);
             this.panel4.TabIndex = 10;
@@ -371,7 +372,7 @@ namespace LKS_08
             // 
             this.cboPosition.FormattingEnabled = true;
             this.cboPosition.Location = new System.Drawing.Point(193, 6);
-            this.cboPosition.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cboPosition.Margin = new System.Windows.Forms.Padding(4);
             this.cboPosition.Name = "cboPosition";
             this.cboPosition.Size = new System.Drawing.Size(256, 24);
             this.cboPosition.TabIndex = 11;
@@ -379,7 +380,7 @@ namespace LKS_08
             // txtPasword2
             // 
             this.txtPasword2.Location = new System.Drawing.Point(193, 73);
-            this.txtPasword2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtPasword2.Margin = new System.Windows.Forms.Padding(4);
             this.txtPasword2.Name = "txtPasword2";
             this.txtPasword2.Size = new System.Drawing.Size(256, 22);
             this.txtPasword2.TabIndex = 5;
@@ -397,7 +398,7 @@ namespace LKS_08
             // txtPassword
             // 
             this.txtPassword.Location = new System.Drawing.Point(193, 39);
-            this.txtPassword.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtPassword.Margin = new System.Windows.Forms.Padding(4);
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.Size = new System.Drawing.Size(256, 22);
             this.txtPassword.TabIndex = 6;
@@ -449,7 +450,7 @@ namespace LKS_08
             this.Controls.Add(this.txtSearch);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "MasterEmployee";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "MasterEmployee";

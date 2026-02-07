@@ -15,7 +15,6 @@ namespace LKS_08
     {
         LKS_08Entities db = new LKS_08Entities();
         Employee employee = new Employee();
-        private int? selectedID;
         bool isInsert;
         public MasterEmployee()
         {
@@ -65,7 +64,7 @@ namespace LKS_08
         {
             if (e.RowIndex < 0)
             {
-                MessageBox.Show("Silakan pilih baris data.", "Informasi");
+                MessageBox.Show("Please Select a Data Row", "Information");
                 return;
             }
 
@@ -95,7 +94,7 @@ namespace LKS_08
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Terjadi kesalahan: " + ex.Message);
+                MessageBox.Show("Error: " + ex.Message);
             }
         }
 
@@ -109,6 +108,24 @@ namespace LKS_08
             panel4.Enabled = true;
             panel3.Enabled = false;
             panel2.Enabled = true;
+
+            txtID.Text = generateID();
+        }
+        private string generateID()
+        {
+            var lastHeader = db.Employees
+                .Where(x => x.ID == x.ID)
+                .OrderByDescending(x => x.ID)
+                .FirstOrDefault();
+
+            int nextSeq = 1;
+            if (lastHeader != null)
+            {
+                string lastSeqStr = lastHeader.ID.ToString();
+                nextSeq = int.Parse(lastSeqStr) + 1;
+            }
+
+            return nextSeq.ToString();
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -150,7 +167,7 @@ namespace LKS_08
                     {
                         if (txtPassword.Text != txtPasword2.Text)
                         {
-                            MessageBox.Show("Konfirmasi password tidak cocok!");
+                            MessageBox.Show("Password Confirmation Is Not Match!");
                             return;
                         }
                         employee.Password = HelperFunction.EncryptSHA256(txtPassword.Text);
@@ -160,7 +177,7 @@ namespace LKS_08
                         employee.Password = HelperFunction.EncryptSHA256(txtPassword.Text);
                     }
 
-                    db.Entry(employee).State = System.Data.Entity.EntityState.Modified;
+                    //db.Entry(employee).State = System.Data.Entity.EntityState.Modified;
                 }
                 employee.ID = int.Parse(txtID.Text);
                 employee.PositionID = Convert.ToInt32(cboPosition.SelectedValue);
@@ -170,7 +187,7 @@ namespace LKS_08
                 employee.BirthDate = dtpBirthDate.Value;
                 
                 db.SaveChanges();
-                MessageBox.Show("insert Succes");
+                MessageBox.Show(isInsert ? "insert Succes" : "Update Succes!", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 awal();
                 FetchData();
             }
@@ -191,7 +208,7 @@ namespace LKS_08
         {
             if (txtID.Text == string.Empty)
             {
-                MessageBox.Show("Silakan pilih data dari tabel terlebih dahulu untuk diubah.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please select data from the table first to change.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             isInsert = false;
@@ -206,11 +223,11 @@ namespace LKS_08
         {
             if (txtID.Text == string.Empty)
             {
-                MessageBox.Show("Silakan pilih data dari tabel terlebih dahulu untuk diubah.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please select data from the table first to change.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            DialogResult confirm = MessageBox.Show($"Apakah Anda yakin ingin menghapus karyawan '{employee.Name}'?",
-                                         "Konfirmasi Hapus",
+            DialogResult confirm = MessageBox.Show($"Are you sure you want to delete the employee? '{employee.Name}'?",
+                                         "Confirm Delete",
                                          MessageBoxButtons.YesNo,
                                          MessageBoxIcon.Question);
 
@@ -221,15 +238,15 @@ namespace LKS_08
                     db.Employees.Remove(employee);
                     db.SaveChanges();
 
-                    MessageBox.Show("Data berhasil dihapus!", "Informasi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Data deleted successfully!", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     FetchData();
                     awal();
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     
-                    MessageBox.Show("Gagal menghapus data. Kemungkinan data ini sudah digunakan dalam transaksi lain.\n\nDetail: ",
+                    MessageBox.Show("Failed to delete data. This data may already be used in another transaction.\n\nDetail: ",
                                     "Error Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }

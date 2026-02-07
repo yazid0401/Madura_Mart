@@ -74,7 +74,7 @@ namespace LKS_08
 
         private string generateID()
         {
-            string prefix = DateTime.Now.ToString("yyyyMM");
+            string prefix = "2025" + DateTime.Now.ToString("yyyyMM");
 
             var lastHeader = db.TransactionHeaders
                 .Where(x => x.ID.StartsWith(prefix))
@@ -136,7 +136,6 @@ namespace LKS_08
             }
             catch (Exception ex)
             {
-                // Mengambil pesan error terdalam (Inner Exception)
                 var innerException = ex.InnerException;
                 while (innerException?.InnerException != null)
                 {

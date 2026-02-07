@@ -68,14 +68,14 @@ namespace LKS_08
             // btnLogout
             // 
             this.btnLogout.Name = "btnLogout";
-            this.btnLogout.Size = new System.Drawing.Size(224, 26);
+            this.btnLogout.Size = new System.Drawing.Size(141, 26);
             this.btnLogout.Text = "LogOut";
             this.btnLogout.Click += new System.EventHandler(this.toolStripMenuItem1_Click);
             // 
             // btnExit
             // 
             this.btnExit.Name = "btnExit";
-            this.btnExit.Size = new System.Drawing.Size(224, 26);
+            this.btnExit.Size = new System.Drawing.Size(141, 26);
             this.btnExit.Text = "Exit";
             this.btnExit.Click += new System.EventHandler(this.btnExit_Click);
             // 
@@ -92,21 +92,21 @@ namespace LKS_08
             // menuMember
             // 
             this.menuMember.Name = "menuMember";
-            this.menuMember.Size = new System.Drawing.Size(224, 26);
+            this.menuMember.Size = new System.Drawing.Size(158, 26);
             this.menuMember.Text = "Member";
             this.menuMember.Click += new System.EventHandler(this.mToolStripMenuItem_Click);
             // 
             // menuEmployee
             // 
             this.menuEmployee.Name = "menuEmployee";
-            this.menuEmployee.Size = new System.Drawing.Size(224, 26);
+            this.menuEmployee.Size = new System.Drawing.Size(158, 26);
             this.menuEmployee.Text = "Employee";
             this.menuEmployee.Click += new System.EventHandler(this.employeeToolStripMenuItem_Click);
             // 
             // menuProduct
             // 
             this.menuProduct.Name = "menuProduct";
-            this.menuProduct.Size = new System.Drawing.Size(224, 26);
+            this.menuProduct.Size = new System.Drawing.Size(158, 26);
             this.menuProduct.Text = "Product";
             this.menuProduct.Click += new System.EventHandler(this.productToolStripMenuItem_Click);
             // 
@@ -131,6 +131,7 @@ namespace LKS_08
             this.menuReport.Name = "menuReport";
             this.menuReport.Size = new System.Drawing.Size(224, 26);
             this.menuReport.Text = "Report";
+            this.menuReport.Click += new System.EventHandler(this.menuReport_Click);
             // 
             // lblWelcome
             // 

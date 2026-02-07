@@ -93,5 +93,10 @@ namespace LKS_08
             this.Hide();
         }
 
+        private void menuReport_Click(object sender, EventArgs e)
+        {
+            new MasterReport().Show();
+            this.Hide();
+        }
     }
 }

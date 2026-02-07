@@ -59,7 +59,7 @@ namespace LKS_08
         {
             if (e.RowIndex < 0)
             {
-                MessageBox.Show("Silakan pilih baris data.", "Informasi");
+                MessageBox.Show("Please Select a Data Row", "Information");
                 return;
             }
 
@@ -103,7 +103,7 @@ namespace LKS_08
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Terjadi Kesalahan "+ ex.Message,  "Informasi");
+                MessageBox.Show("Error: "+ ex.Message, "Information");
             }
         }
 
@@ -115,6 +115,27 @@ namespace LKS_08
             panel1.Enabled = true;
             panel3.Enabled = false;
             panel2.Enabled = true;
+
+            txtID.Text = generateID();
+        }
+
+        private string generateID()
+        {
+            string prefix = "PR";
+
+            var lastHeader = db.Products
+                .Where(x => x.ID.StartsWith(prefix))
+                .OrderByDescending(x => x.ID)
+                .FirstOrDefault();
+
+            int nextSeq = 1;
+            if (lastHeader != null)
+            {
+                string lastSeqStr = lastHeader.ID.Substring(2);
+                nextSeq = int.Parse(lastSeqStr) + 1;
+            }
+
+            return prefix + nextSeq.ToString().PadLeft(4, '0');
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -189,7 +210,7 @@ namespace LKS_08
         {
             if (txtID.Text == string.Empty)
             {
-                MessageBox.Show("Silakan pilih data dari tabel terlebih dahulu untuk diubah.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please select data from the table first to change.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             isInsert = false;
@@ -202,22 +223,29 @@ namespace LKS_08
         {
             if (txtID.Text == string.Empty)
             {
-                MessageBox.Show("Silakan pilih data dari tabel terlebih dahulu untuk diubah.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please select data from the table first to change.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            DialogResult confirm = MessageBox.Show($"Apakah Anda yakin ingin menghapus member '{Product.Name}'?",
-                                         "Konfirmasi Hapus",
-                                         MessageBoxButtons.YesNo,
-                                         MessageBoxIcon.Question);
+            DialogResult confirm = MessageBox.Show($"Deleting product '{Product.Name}' will delete all transaction history associated with this product. Are you sure?",
+                                 "Confirmation Delete",
+                                 MessageBoxButtons.YesNo,
+                                 MessageBoxIcon.Warning);
 
             if (confirm == DialogResult.Yes)
             {
                 try
                 {
+                    var relatedDetails = db.TransactionDetails.Where(x => x.ProductID == Product.ID).ToList();
+
+                    if (relatedDetails.Count > 0)
+                    {
+                        db.TransactionDetails.RemoveRange(relatedDetails);
+                    }
+
                     db.Products.Remove(Product);
                     db.SaveChanges();
 
-                    MessageBox.Show("Data berhasil dihapus!", "Informasi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Product data and related transaction history have been successfully deleted!", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     FetchData();
                     HelperFunction.ClearData(panel1);
@@ -226,8 +254,7 @@ namespace LKS_08
                 }
                 catch (Exception)
                 {
-
-                    MessageBox.Show("Gagal menghapus data. Kemungkinan data ini sudah digunakan dalam transaksi lain.\n\nDetail: ",
+                    MessageBox.Show("Failed to delete data. This data may already be used in another transaction.\n\nDetail: ",
                                     "Error Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
@@ -246,7 +273,9 @@ namespace LKS_08
             {
                 selectedFilePath = openFileDialog1.FileName; // Path asal (misal di Desktop)
                 txtImagePath.Text = openFileDialog1.FileName;
-                pbImage.Image = Image.FromFile(selectedFilePath); // Tampilkan di PictureBox
+
+                pbImage.ImageLocation = selectedFilePath;
+                //pbImage.Image = Image.FromFile(selectedFilePath); // Tampilkan di PictureBox
             }
         }
 

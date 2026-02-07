@@ -80,7 +80,7 @@ namespace LKS_08
         {
             if (e.RowIndex < 0)
             {
-                MessageBox.Show("Silakan pilih baris data.", "Informasi");
+                MessageBox.Show("Please select a data row.", "Information");
                 return;
             }
 
@@ -108,14 +108,14 @@ namespace LKS_08
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Terjadi Kesalahan " + ex.Message, "Informasi");
+                MessageBox.Show("Error: " + ex.Message, "Information");
             }
         }
         private void dgvTransactionDetail_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
             {
-                MessageBox.Show("Silakan pilih baris data.", "Informasi");
+                MessageBox.Show("Please select a data row.", "Information");
                 return;
             }
 

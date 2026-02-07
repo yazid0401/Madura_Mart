@@ -35,7 +35,9 @@ namespace LKS_08
             this.label3 = new System.Windows.Forms.Label();
             this.btnInsert = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.txtImagePath = new System.Windows.Forms.TextBox();
             this.nudPrice = new System.Windows.Forms.NumericUpDown();
+            this.pbImage = new System.Windows.Forms.PictureBox();
             this.label6 = new System.Windows.Forms.Label();
             this.txtSpecification = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
@@ -55,16 +57,14 @@ namespace LKS_08
             this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
             this.label7 = new System.Windows.Forms.Label();
             this.txtPhoto = new System.Windows.Forms.TextBox();
-            this.pbImage = new System.Windows.Forms.PictureBox();
             this.btnBrowse = new System.Windows.Forms.Button();
             this.btnBack = new System.Windows.Forms.Button();
-            this.txtImagePath = new System.Windows.Forms.TextBox();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudPrice)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbImage)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProduct)).BeginInit();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pbImage)).BeginInit();
             this.SuspendLayout();
             // 
             // label1
@@ -99,6 +99,7 @@ namespace LKS_08
             // 
             // txtID
             // 
+            this.txtID.Enabled = false;
             this.txtID.Location = new System.Drawing.Point(203, 12);
             this.txtID.Margin = new System.Windows.Forms.Padding(4);
             this.txtID.Name = "txtID";
@@ -146,6 +147,13 @@ namespace LKS_08
             this.panel1.TabIndex = 6;
             this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
+            // txtImagePath
+            // 
+            this.txtImagePath.Location = new System.Drawing.Point(662, 12);
+            this.txtImagePath.Name = "txtImagePath";
+            this.txtImagePath.Size = new System.Drawing.Size(183, 22);
+            this.txtImagePath.TabIndex = 6;
+            // 
             // nudPrice
             // 
             this.nudPrice.Location = new System.Drawing.Point(203, 110);
@@ -158,6 +166,16 @@ namespace LKS_08
             this.nudPrice.Name = "nudPrice";
             this.nudPrice.Size = new System.Drawing.Size(257, 22);
             this.nudPrice.TabIndex = 5;
+            // 
+            // pbImage
+            // 
+            this.pbImage.Location = new System.Drawing.Point(662, 38);
+            this.pbImage.Margin = new System.Windows.Forms.Padding(4);
+            this.pbImage.Name = "pbImage";
+            this.pbImage.Size = new System.Drawing.Size(183, 110);
+            this.pbImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pbImage.TabIndex = 11;
+            this.pbImage.TabStop = false;
             // 
             // label6
             // 
@@ -344,16 +362,6 @@ namespace LKS_08
             this.txtPhoto.TabIndex = 3;
             this.txtPhoto.TextChanged += new System.EventHandler(this.txtPhoto_TextChanged);
             // 
-            // pbImage
-            // 
-            this.pbImage.Location = new System.Drawing.Point(662, 38);
-            this.pbImage.Margin = new System.Windows.Forms.Padding(4);
-            this.pbImage.Name = "pbImage";
-            this.pbImage.Size = new System.Drawing.Size(183, 110);
-            this.pbImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pbImage.TabIndex = 11;
-            this.pbImage.TabStop = false;
-            // 
             // btnBrowse
             // 
             this.btnBrowse.BackColor = System.Drawing.SystemColors.ActiveCaption;
@@ -377,13 +385,6 @@ namespace LKS_08
             this.btnBack.Text = "Back";
             this.btnBack.UseVisualStyleBackColor = false;
             this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
-            // 
-            // txtImagePath
-            // 
-            this.txtImagePath.Location = new System.Drawing.Point(662, 12);
-            this.txtImagePath.Name = "txtImagePath";
-            this.txtImagePath.Size = new System.Drawing.Size(183, 22);
-            this.txtImagePath.TabIndex = 6;
             // 
             // MasterProduct
             // 
@@ -410,10 +411,10 @@ namespace LKS_08
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudPrice)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbImage)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProduct)).EndInit();
             this.panel2.ResumeLayout(false);
             this.panel3.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pbImage)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
