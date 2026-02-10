@@ -40,7 +40,7 @@ namespace LKS_08
             dgvEmployee.Rows.Clear();
             foreach (var employee in listData)
             {
-                dgvEmployee.Rows.Add(employee.ID, employee.Name, employee.Email, employee.PhoneNumber, employee.PositionID, employee.BirthDate);
+                dgvEmployee.Rows.Add(employee.ID, employee.Name, employee.Email, employee.PhoneNumber, employee.PositionID, employee.BirthDate?.ToString("dd-MM-yyyy"));
             }
 
         }
@@ -86,7 +86,7 @@ namespace LKS_08
                         txtPhoneNumber.Text = employee.PhoneNumber;
 
                         if (employee.BirthDate != null)
-                            dtpBirthDate.Value = (DateTime)employee.BirthDate;
+                            dtpBirthDate.Value =  ((DateTime)employee.BirthDate).Date;
 
                         cboPosition.SelectedValue = employee.PositionID;
                     }

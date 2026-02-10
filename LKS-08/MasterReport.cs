@@ -96,5 +96,11 @@ namespace LKS_08
                 MessageBox.Show("Error: " + ex.Message);
             }
         }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            new MasterMain().Show();
+            this.Hide();
+        }
     }
 }
