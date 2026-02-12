@@ -28,9 +28,9 @@ namespace LKS_08
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea3 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend3 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.label1 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
@@ -42,6 +42,7 @@ namespace LKS_08
             this.Income = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.btnBack = new System.Windows.Forms.Button();
+            this.txtReport = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
             this.SuspendLayout();
@@ -136,16 +137,16 @@ namespace LKS_08
             // 
             // chart1
             // 
-            chartArea1.Name = "ChartArea1";
-            this.chart1.ChartAreas.Add(chartArea1);
-            legend1.Name = "Legend1";
-            this.chart1.Legends.Add(legend1);
+            chartArea3.Name = "ChartArea1";
+            this.chart1.ChartAreas.Add(chartArea3);
+            legend3.Name = "Legend1";
+            this.chart1.Legends.Add(legend3);
             this.chart1.Location = new System.Drawing.Point(94, 372);
             this.chart1.Name = "chart1";
-            series1.ChartArea = "ChartArea1";
-            series1.Legend = "Legend1";
-            series1.Name = "Series1";
-            this.chart1.Series.Add(series1);
+            series3.ChartArea = "ChartArea1";
+            series3.Legend = "Legend1";
+            series3.Name = "Series1";
+            this.chart1.Series.Add(series3);
             this.chart1.Size = new System.Drawing.Size(610, 300);
             this.chart1.TabIndex = 10;
             this.chart1.Text = "chartReport";
@@ -162,12 +163,25 @@ namespace LKS_08
             this.btnBack.UseVisualStyleBackColor = false;
             this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
+            // txtReport
+            // 
+            this.txtReport.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.txtReport.Location = new System.Drawing.Point(711, 624);
+            this.txtReport.Margin = new System.Windows.Forms.Padding(4);
+            this.txtReport.Name = "txtReport";
+            this.txtReport.Size = new System.Drawing.Size(119, 48);
+            this.txtReport.TabIndex = 12;
+            this.txtReport.Text = "Reporting";
+            this.txtReport.UseVisualStyleBackColor = false;
+            this.txtReport.Click += new System.EventHandler(this.txtReport_Click);
+            // 
             // MasterReport
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.ClientSize = new System.Drawing.Size(829, 692);
+            this.ClientSize = new System.Drawing.Size(840, 692);
+            this.Controls.Add(this.txtReport);
             this.Controls.Add(this.btnBack);
             this.Controls.Add(this.chart1);
             this.Controls.Add(this.dataGridView1);
@@ -178,6 +192,7 @@ namespace LKS_08
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label1);
             this.Name = "MasterReport";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "MasterReport";
             this.Load += new System.EventHandler(this.MasterReport_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
@@ -200,5 +215,6 @@ namespace LKS_08
         private System.Windows.Forms.DataGridViewTextBoxColumn Month;
         private System.Windows.Forms.DataGridViewTextBoxColumn Income;
         private System.Windows.Forms.Button btnBack;
+        private System.Windows.Forms.Button txtReport;
     }
 }

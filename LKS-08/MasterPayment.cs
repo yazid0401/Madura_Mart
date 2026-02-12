@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 namespace LKS_08
 {
-    public partial class MasterPayment : Form
+    public partial class MasterPayment : Form   
     {
         LKS_08Entities db = new LKS_08Entities();
         decimal totalToPay;
@@ -67,14 +67,14 @@ namespace LKS_08
             }
             else
             {
-                MessageBox.Show("Member Found: " + SelectedMember.ID, "Information");
+                MessageBox.Show("Member Found: " + SelectedMember.ID, "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 btnPay.Enabled = true; 
             }
         }
 
         private string generateID()
         {
-            string prefix = "2025" + DateTime.Now.ToString("yyyyMM");
+            string prefix = "2025" + DateTime.Now.ToString("MM");
 
             var lastHeader = db.TransactionHeaders
                 .Where(x => x.ID.StartsWith(prefix))
@@ -92,10 +92,18 @@ namespace LKS_08
         }
         private void btnPay_Click(object sender, EventArgs e)
         {
-            btnPay.Enabled = false;
             if (rbCard.Checked)
             {
-
+                if (txtCard.Text == string.Empty)
+                {
+                    MessageBox.Show("Card Field Cannot Be empty!", "Warning!", MessageBoxButtons.OKCancel, MessageBoxIcon.Error);
+                    return;
+                }
+                if(!long.TryParse(txtCard.Text, out _))
+                {
+                    MessageBox.Show("Card Number must be numeric.", "Warning");
+                    return;
+                }
                 if (txtCard.Text.Length != 16)
                 {
                     MessageBox.Show("Card Number length must be 16-digit long.", "Warning");
@@ -112,8 +120,8 @@ namespace LKS_08
                     MemberID = SelectedMember.ID,
                     EmployeeID = Session.LoggedInEmployee.ID,
                     Date = DateTime.Now,
-                    PaymentType = rbCash.Checked ? "Cash" : "Card",
-                    CardNumber = rbCard.Checked ? txtCard.Text : null
+                    PaymentType = rbCash.Checked ? "CASH" : "CARD",
+                    CardNumber = rbCard.Checked ? txtCard.Text : ""
                 };
                 db.TransactionHeaders.Add(header);
 

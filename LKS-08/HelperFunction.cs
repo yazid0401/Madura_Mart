@@ -9,7 +9,7 @@ using System.Windows.Forms;
 namespace LKS_08
 {
     public static class HelperFunction
-    {
+    { 
         public static string EncryptSHA256(string plaintext)
         {
             using (SHA256 sha256 = SHA256.Create())

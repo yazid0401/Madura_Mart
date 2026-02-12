@@ -58,11 +58,11 @@ namespace LKS_08
             {
                 var reportData = (from t in db.TransactionDetails
                                   join h in db.TransactionHeaders on t.HeaderID equals h.ID
-                                  where h.Date != null &&
+                              where h.Date != null &&
                                         h.Date.Value.Month >= startMonth &&
                                         h.Date.Value.Month <= endMonth &&
                                         h.Date.Value.Year == targetYear
-                                  select new { t, h })
+                              select new { t, h })
                               .ToList()
                               .GroupBy(x => x.h.Date.Value.Month)
                               .Select(g => new
@@ -76,6 +76,7 @@ namespace LKS_08
 
                 dataGridView1.Rows.Clear();
                 chart1.Series["Income"].Points.Clear();
+
 
                 if (reportData.Count == 0)
                 {
@@ -101,6 +102,12 @@ namespace LKS_08
         {
             new MasterMain().Show();
             this.Hide();
+        }
+
+        private void txtReport_Click(object sender, EventArgs e)
+        {
+            new rptProducts().Show();
+
         }
     }
 }

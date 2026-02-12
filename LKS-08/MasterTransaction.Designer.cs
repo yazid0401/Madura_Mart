@@ -228,6 +228,7 @@ namespace LKS_08
             // 
             // dgvTransactionDetail
             // 
+            this.dgvTransactionDetail.AllowUserToAddRows = false;
             this.dgvTransactionDetail.AllowUserToDeleteRows = false;
             this.dgvTransactionDetail.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvTransactionDetail.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;

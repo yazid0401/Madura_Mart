@@ -171,10 +171,12 @@ namespace LKS_08
 
             try
             {
-                string prodID = txtProduct.Text; 
+                string prodID = product.ID; 
                 int qty = int.Parse(txtQty.Text);
                 int price = int.Parse(txtPrice.Text);
 
+
+                
                 if (isInsert)
                 {
                     DataRow existingRow = dtCart.AsEnumerable()
@@ -198,7 +200,7 @@ namespace LKS_08
                         .FirstOrDefault(x => x.Field<string>("ProductID") == prodID);
 
                     if (editRow != null)
-                    {
+                    { 
                         editRow["Qty"] = qty;
                     }
                 }
